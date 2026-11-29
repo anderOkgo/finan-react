@@ -1,7 +1,7 @@
 # Complexity cap of 10 with a per-file ratchet
 
 **Date:** 2026-11-29 · **Branch:** `chore/complexity-cap`
-**Implements:** not from an app SPEC; `module-docs/proposals/20261129-playbook-v2.13-ub-mode.md`, item 3
+**Implements:** not from an app SPEC; `module-docs/DEVELOPMENT-PROCESS-HISTORY.md`, proposal `20261129-playbook-v2.13-ub-mode`, item 3
 **Change ID:** `20261129-complexity-cap`
 
 ## Summary
