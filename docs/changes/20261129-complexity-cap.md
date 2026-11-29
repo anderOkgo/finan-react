@@ -34,3 +34,9 @@ The playbook proposal (item 3) asks the fronts to keep every function at complex
 
 ## Pending
 None in code. The playbook v2.13 text lives in `module-docs`.
+
+## Version history
+| Date | State | Proof |
+|---|---|---|
+| 2026-11-29 | Built on `chore/complexity-cap` (`4c7001c`): `npm run lint` exit 0, `npm test` 40 files, 361/361 | commands above |
+| 2026-11-29 | CI `Lint, test, and build` green on `4c7001c`; PR #18 merged with a merge commit (`fba1c9e`), authorized by the owner naming the PR. Lint config only: nothing to deploy | `gh pr view 18` shows `MERGED` |
