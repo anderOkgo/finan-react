@@ -80,4 +80,4 @@ Each lesson says what happened, why, and what to do. Add a lesson when a change 
 
 Known bugs and decisions are in `module-docs/apps/finan/SPEC.md` §Gaps, not here.
 
-**Last verified against source:** 2026-11-05
+**Last verified against source:** 2026-12-06
