@@ -11,7 +11,7 @@ start stays 2024-11-20.
 
 ## Notes
 The end date is already past. As before (`20261105-restore-countdown`), the table does not stop at the end: "remaining"
-uses absolute differences, so it shows the days since the end and keeps growing.
+uses absolute differences, so it shows the days since the end and keeps growing. The owner chose to keep it running (2026-12-20).
 
 ## Release and rollback
 `npm run bup`. Rollback: revert and deploy.
