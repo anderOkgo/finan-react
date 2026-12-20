@@ -45,6 +45,20 @@ describe('CountDownEnd', () => {
     vi.useRealTimers();
   });
 
+  it('counts from 2024-11-20 to the end of the contract, 2026-11-06 (change 20261220-countdown-contract-end)', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 10, 6));
+    render(<CountDownEnd t={t} />);
+
+    vi.advanceTimersByTime(1000);
+
+    const [days, months] = JSON.parse(cyfer().dcy(localStorage.getItem('count_down'), set.salt));
+    expect(days).toEqual({ total: '716', elapsed: '716.00000', remaining: '0.00000' });
+    expect(months.total).toBe('23.55');
+
+    vi.useRealTimers();
+  });
+
   it('logs and starts empty when the saved snapshot cannot be read', () => {
     const log = vi.spyOn(console, 'log').mockImplementation(() => {});
     localStorage.setItem('count_down', cyfer().cy('not a snapshot', set.salt));
