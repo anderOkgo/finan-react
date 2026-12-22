@@ -104,6 +104,8 @@ export const useTheme = () => {
       '--chart-incomes': 'rgb(53, 162, 235)',
       '--chart-expenses': 'rgb(255, 99, 132)',
       '--input-bg-surface': '#ffffff',
+      // Tells the browser how to draw its own controls, such as the calendar icon of a date field
+      '--color-scheme': 'light',
     };
 
     const darkModeColors = {
@@ -129,6 +131,7 @@ export const useTheme = () => {
       '--chart-incomes': 'rgb(53, 162, 235)',
       '--chart-expenses': 'rgb(255, 99, 132)',
       '--input-bg-surface': '#1e1e1e',
+      '--color-scheme': 'dark',
     };
 
     const colors = isDarkMode ? darkModeColors : lightModeColors;
