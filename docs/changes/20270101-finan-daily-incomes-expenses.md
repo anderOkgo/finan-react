@@ -35,3 +35,4 @@ revert and deploy.
 | 2027-01-01 | Created, built and verified locally |
 | 2027-01-01 | Deployed from the branch after the procedure: `/version.json` serves `d412916`, sw 2.1.55, the bundle matches the build, smoke 5/5. Waits for the owner's phone test |
 | 2027-01-01 | After the owner's phone test: without the balance column (SPEC v0.12.1, P16). Deployed from the branch: `/version.json` serves `4ddfa78`, sw 2.1.56, the bundle matches the build, smoke 5/5 |
+| 2027-01-01 | PR #23 merged (`5789cee`), branch deleted. The owner checked the table on the phone. |
