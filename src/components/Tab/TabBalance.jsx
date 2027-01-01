@@ -28,11 +28,10 @@ function TabBalance({ bankTotal, balance, yearlyBalance, balanceUntilDate, month
       <br />
       <Table
         label={t('dailyBalanceTable')}
-        columns={[t('date'), t('Balance'), t('total')]}
-        hiddenColumns={['currency', 'user']}
-        orderColumnsList={[]}
+        columns={[t('date'), t('incomes'), t('expenses'), t('total')]}
+        orderColumnsList={['date_movement', 'incomes', 'expenses', 'running_total']}
         data={balanceUntilDate?.filter((item) => item.detail !== 'final-trip') ?? []}
-        moneyColumns={['dayly_difference', 'running_total']}
+        moneyColumns={['incomes', 'expenses', 'running_total']}
       />
       <Table
         label={t('monthlyExpensesUntilDay')}
