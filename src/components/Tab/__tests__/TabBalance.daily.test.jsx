@@ -37,19 +37,19 @@ const day = {
 };
 
 describe('TabBalance, daily table', () => {
-  it('shows the incomes and expenses of the day before its balance and the total', () => {
+  it('shows the incomes and expenses of the day and the total, without the balance', () => {
     const { heads, cells } = renderDaily([day]);
-    expect(heads).toEqual(['date', 'incomes', 'expenses', 'Balance', 'total']);
-    expect(cells).toEqual(['2026-11-05', '1,500.00', '890.00', '610.00', '12,500.00']);
+    expect(heads).toEqual(['date', 'incomes', 'expenses', 'total']);
+    expect(cells).toEqual(['2026-11-05', '1,500.00', '890.00', '12,500.00']);
   });
 
-  it('keeps balance and total under their headings with data from before the two columns', () => {
+  it('keeps the total under its heading with data from before the two columns', () => {
     const { incomes: _incomes, expenses: _expenses, ...old } = day;
     const { cells } = renderDaily([old]);
-    expect(cells).toEqual(['2026-11-05', '0.00', '0.00', '610.00', '12,500.00']);
+    expect(cells).toEqual(['2026-11-05', '0.00', '0.00', '12,500.00']);
   });
 
-  it('a selected income and expense add up as a net', () => {
+  it('selecting the income and the expense gives the balance of the day', () => {
     const { table } = renderDaily([day]);
     const [, income, expense] = table.querySelectorAll('tbody td');
     fireEvent.click(income, { ctrlKey: true });

@@ -44,20 +44,21 @@ test.describe('Balance chart + currency selection (real account)', () => {
   });
 
   // SPEC §2.5, K1/K4 (read-only): the real procedure and the real table agree on every row of the page.
-  test('the daily table shows incomes and expenses that add up to the balance', async ({ page }) => {
+  test('the daily table shows incomes and expenses that explain every change of the total', async ({ page }) => {
     await page.locator('label[for="tab-4"]').click();
     const daily = page.locator('.table-container').filter({ has: page.getByRole('heading', { name: 'Daily Balance Table' }) });
-    await expect(daily.locator('thead th')).toHaveText(['Date', 'Incomes', 'Expenses', 'Balance', 'Total']);
+    await expect(daily.locator('thead th')).toHaveText(['Date', 'Incomes', 'Expenses', 'Total']);
 
     await expect(daily.locator('tbody tr').first()).toBeVisible({ timeout: 15000 });
     const rows = await daily
       .locator('tbody tr')
       .evaluateAll((trs) => trs.map((tr) => [...tr.cells].map((td) => td.textContent.replace(/,/g, ''))));
-    for (const [date, incomes, expenses, balance] of rows) {
+    expect(rows.length).toBeGreaterThan(1);
+    // Newest first: each total is the one of the row below plus this day's incomes minus its expenses.
+    rows.slice(0, -1).forEach(([date, incomes, expenses, total], i) => {
       expect(date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-      expect(Number(incomes) - Number(expenses), date).toBeCloseTo(Number(balance), 2);
-    }
-    expect(rows.some(([, incomes, expenses]) => Number(incomes) > 0 || Number(expenses) > 0)).toBe(true);
+      expect(Number(rows[i + 1][3]) + Number(incomes) - Number(expenses), date).toBeCloseTo(Number(total), 2);
+    });
   });
 
   test('switching currency re-fetches from module-api with the new currency and updates the displayed total', async ({ page }) => {
