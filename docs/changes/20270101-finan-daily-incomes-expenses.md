@@ -1,6 +1,6 @@
 # The daily balance table shows the day's incomes and expenses
 
-**Date:** 2027-01-01 · **Branch:** `feature/20270101-finan-daily-incomes-expenses` · **Released in:** not yet
+**Date:** 2027-01-01 · **Branch:** `feature/20270101-finan-daily-incomes-expenses` · **Released in:** https://finan.animecream.com, 2027-01-01, sw 2.1.55, from the branch for the owner's phone test (PR #23)
 **Implements:** `module-docs/apps/finan/SPEC.md` v0.12 — §2.5, K2, K4–K6; `design/Balance.dc.html`
 **Change ID:** `20270101-finan-daily-incomes-expenses` (procedure: `module-data/docs/changes/20270101-finan-daily-incomes-expenses.md`)
 
@@ -29,3 +29,4 @@ revert and deploy.
 | Date | Change |
 |---|---|
 | 2027-01-01 | Created, built and verified locally |
+| 2027-01-01 | Deployed from the branch after the procedure: `/version.json` serves `d412916`, sw 2.1.55, the bundle matches the build, smoke 5/5. Waits for the owner's phone test |
