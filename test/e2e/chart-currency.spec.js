@@ -43,6 +43,23 @@ test.describe('Balance chart + currency selection (real account)', () => {
     expect(optionCount).toBeGreaterThan(1);
   });
 
+  // SPEC §2.5, K1/K4 (read-only): the real procedure and the real table agree on every row of the page.
+  test('the daily table shows incomes and expenses that add up to the balance', async ({ page }) => {
+    await page.locator('label[for="tab-4"]').click();
+    const daily = page.locator('.table-container').filter({ has: page.getByRole('heading', { name: 'Daily Balance Table' }) });
+    await expect(daily.locator('thead th')).toHaveText(['Date', 'Incomes', 'Expenses', 'Balance', 'Total']);
+
+    await expect(daily.locator('tbody tr').first()).toBeVisible({ timeout: 15000 });
+    const rows = await daily
+      .locator('tbody tr')
+      .evaluateAll((trs) => trs.map((tr) => [...tr.cells].map((td) => td.textContent.replace(/,/g, ''))));
+    for (const [date, incomes, expenses, balance] of rows) {
+      expect(date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(Number(incomes) - Number(expenses), date).toBeCloseTo(Number(balance), 2);
+    }
+    expect(rows.some(([, incomes, expenses]) => Number(incomes) > 0 || Number(expenses) > 0)).toBe(true);
+  });
+
   test('switching currency re-fetches from module-api with the new currency and updates the displayed total', async ({ page }) => {
     await page.locator('label[for="tab-4"]').click();
     await expect(page.locator('.line-chart')).toBeVisible({ timeout: 15000 });

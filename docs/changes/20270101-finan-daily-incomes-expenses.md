@@ -1,0 +1,31 @@
+# The daily balance table shows the day's incomes and expenses
+
+**Date:** 2027-01-01 · **Branch:** `feature/20270101-finan-daily-incomes-expenses` · **Released in:** not yet
+**Implements:** `module-docs/apps/finan/SPEC.md` v0.12 — §2.5, K2, K4–K6; `design/Balance.dc.html`
+**Change ID:** `20270101-finan-daily-incomes-expenses` (procedure: `module-data/docs/changes/20270101-finan-daily-incomes-expenses.md`)
+
+## Summary
+The daily table of the Balance tab had date, balance and total. It now has date, incomes, expenses, balance and total, as
+the monthly and yearly tables already do. Asked by the owner: the balance alone hides what moved that day.
+
+## Notes
+- **The columns are named in `orderColumnsList`,** not taken in the order the API sends them. With the procedure of before
+  the change, or with data cached offline from before it, every amount stays under its own heading and the two new
+  columns show 0.00 until the next load.
+- The API does not change: it passes the rows through. Its fallback query, used only when the procedure fails, returns no
+  incomes, expenses or balance; it was already incomplete.
+- **Width on a phone:** with the owner's amounts the table is 419 px wide and the box is 330 px on a 360 px screen and 360 px
+  on a 390 px one, so Total is partly cut until the table is slid sideways. The monthly table already slides (365 px).
+
+## Verification
+Lint and build pass; 365 unit tests, coverage at 100%. Playwright on the local API and a fresh copy of production: 10/10,
+with a new read-only test that checks every row of the first page (`chart-currency.spec.js`). Not tried on a real phone.
+
+## Release and rollback
+After `module-data`. The `public/sw.js` bump is in this branch: from `main`, `npm run build && npm run up`. Rollback:
+revert and deploy.
+
+## Version history
+| Date | Change |
+|---|---|
+| 2027-01-01 | Created, built and verified locally |
