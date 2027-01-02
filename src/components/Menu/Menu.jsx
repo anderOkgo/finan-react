@@ -46,7 +46,7 @@ const Menu = () => {
 
   const menuItems = [
     { label: t('animecreamApp'), url: 'https://animecream.com/' },
-    { label: t('cyfer'), url: 'https://cyfer.animecream.com/' },
+    { label: t('cyfer'), url: 'https://cyfer.animecream.com/', isSessionNeeded: true },
     {
       label: t('userSession'),
       url: '#',
@@ -56,6 +56,9 @@ const Menu = () => {
       ],
     },
   ];
+
+  // Same rule as animecream-react's Menu (SPEC §2.1, v0.13)
+  const visibleItems = menuItems.filter((menuItem) => !menuItem.isSessionNeeded || currentUser);
 
   const checkboxRef = useRef(null);
 
@@ -85,7 +88,7 @@ const Menu = () => {
           <span className="hamb-line"></span>
         </label>
         <ul className="menu">
-          {menuItems.map((menuItem, index) => (
+          {visibleItems.map((menuItem, index) => (
             <React.Fragment key={index}>
               {menuItem.child ? (
                 <>
