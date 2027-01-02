@@ -25,3 +25,4 @@ Front only: `npm run bup`. Rollback: revert and deploy.
 |---|---|
 | 2027-01-01 | Created and built. Lint; 366 unit tests, coverage 100%; Playwright 10/10 on the local API and database. On an emulated phone with a mocked API: no Cyfer on the login screen, Cyfer with a session, gone after logging out |
 | 2027-01-01 | Deployed from the branch, approved by the owner: `/version.json` serves `e30f412`, sw 2.1.57, the page, service worker, JS and CSS match the build, smoke 5/5; M1–M3 checked on the live site with a mocked API. Waits for the owner's phone test |
+| 2027-01-01 | The owner tried it on the phone: it works |
