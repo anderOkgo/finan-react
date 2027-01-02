@@ -52,6 +52,19 @@ describe('Menu', () => {
     expect(screen.queryByText('login')).not.toBeInTheDocument();
   });
 
+  it('shows Cyfer only with a session, and hides it on logout (M1-M3)', () => {
+    const { unmount } = renderMenu({ username: undefined });
+    expect(screen.queryByText('cyfer')).not.toBeInTheDocument();
+    expect(screen.getByText('animecreamApp')).toHaveAttribute('href', 'https://animecream.com/');
+    unmount();
+
+    renderMenu({ username: 'alice' });
+    expect(screen.getByText('cyfer')).toHaveAttribute('href', 'https://cyfer.animecream.com/');
+    fireEvent.click(screen.getByText('logout'));
+    expect(screen.queryByText('cyfer')).not.toBeInTheDocument();
+    expect(screen.getByText('animecreamApp')).toBeInTheDocument();
+  });
+
   it('boots and toggles dark mode when the status icon is clicked', () => {
     const boot = vi.fn();
     const toggleDarkMode = vi.fn();
@@ -106,7 +119,7 @@ describe('Menu', () => {
     renderMenu();
     const toggle = document.getElementById('checkbox_toggle');
     toggle.checked = true;
-    fireEvent.click(screen.getByText('cyfer'));
+    fireEvent.click(screen.getByText('animecreamApp'));
     expect(toggle.checked).toBe(true);
     const outside = document.createElement('div');
     document.body.appendChild(outside);
